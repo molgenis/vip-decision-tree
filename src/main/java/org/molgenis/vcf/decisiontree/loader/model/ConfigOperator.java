@@ -15,6 +15,22 @@ public enum ConfigOperator {
   GREATER,
   @JsonProperty(">=")
   GREATER_OR_EQUAL,
+  @JsonProperty("max_<")
+  MAX_LESS,
+  @JsonProperty("max_<=")
+  MAX_LESS_OR_EQUAL,
+  @JsonProperty("max_>")
+  MAX_GREATER,
+  @JsonProperty("max_>=")
+  MAX_GREATER_OR_EQUAL,
+  @JsonProperty("min_<")
+  MIN_LESS,
+  @JsonProperty("min_<=")
+  MIN_LESS_OR_EQUAL,
+  @JsonProperty("min_>")
+  MIN_GREATER,
+  @JsonProperty("min_>=")
+  MIN_GREATER_OR_EQUAL,
   @JsonProperty("in")
   IN,
   @JsonProperty("!in")

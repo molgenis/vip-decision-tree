@@ -2,7 +2,6 @@ package org.molgenis.vcf.decisiontree.visualizer;
 
 import static java.lang.String.format;
 import static org.molgenis.vcf.decisiontree.loader.model.ConfigNode.Type.*;
-import static org.molgenis.vcf.decisiontree.loader.model.ConfigNode.Type.LEAF;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;

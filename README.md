@@ -222,22 +222,30 @@ Allowed values are:
 ##### Boolean
 The following operators are available for boolean queries:
 
-| Operator      | Description                                                 | Supported Field types                                                         |
-|---------------|-------------------------------------------------------------|-------------------------------------------------------------------------------|
-| ==            | Field value equals specified value.                         | Integer, Float, Flag, Character, String, and lists of those types             |
-| !=            | Field value does not equal specified value.                 | Integer, Float, Flag, Character, String, and lists of those types             |
-| <             | Field value is less than the specified value.               | Integer, Float                                                                |
-| <=            | Field value is less or equal that the specified value.      | Integer, Float                                                                |
-| >             | Field value greater than the specified value.               | Integer, Float                                                                |
-| >=            | Field value greater or equal than the specified value.      | Integer, Float                                                                |
-| in            | Field value is in the list of specified values.             | Integer, Float, Flag, Character, String, and lists of those types<sup>1</sup> |
-| !in           | Field value is not in the list of specified values.         | Integer, Float, Flag, Character, String, and lists of those types<sup>1</sup> |
-| contains      | Field values contain the specified value.                   | Lists of Integer, Float, Flag, Character, String                              |
-| !contains     | Field values do not contain the specified value.            | Lists of Integer, Float, Flag, Character, String                              |
-| contains_any  | Field values contains at least one of the specified values. | Lists of Integer, Float, Flag, Character, String                              |
-| contains_all  | Field values contains all of the specified values.          | Lists of Integer, Float, Flag, Character, String                              |
-| contains_none | Field values contains none of the specified values.         | Lists of Integer, Float, Flag, Character, String                              |
-1) In cases where the query value contains 'child' lists as part of the value in the specified list.
+| Operator      | Description                                                        | Supported Field types                                                         |
+|---------------|--------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| ==            | Field value equals specified value.                                | Integer, Float, Flag, Character, String, and lists of those types             |
+| !=            | Field value does not equal specified value.                        | Integer, Float, Flag, Character, String, and lists of those types             |
+| <             | Field value is less than the specified value.                      | Integer, Float                                                                |
+| <=            | Field value is less or equal that the specified value.             | Integer, Float                                                                |
+| >             | Field value greater than the specified value.                      | Integer, Float                                                                |
+| >=            | Field value greater or equal than the specified value.             | Integer, Float                                                                |
+| in            | Field value is in the list of specified values.                    | Integer, Float, Flag, Character, String, and lists of those types<sup>1</sup> |
+| !in           | Field value is not in the list of specified values.                | Integer, Float, Flag, Character, String, and lists of those types<sup>1</sup> |
+| contains      | Field values contain the specified value.                          | Lists of Integer, Float, Flag, Character, String                              |
+| !contains     | Field values do not contain the specified value.                   | Lists of Integer, Float, Flag, Character, String                              |
+| contains_any  | Field values contains at least one of the specified values.        | Lists of Integer, Float, Flag, Character, String                              |
+| contains_all  | Field values contains all of the specified values.                 | Lists of Integer, Float, Flag, Character, String                              |
+| contains_none | Field values contains none of the specified values.                | Lists of Integer, Float, Flag, Character, String                              |
+| min_<         | Smallest field value is less than the specified value.             | Lists of Integer, Float                                                       |
+| min_<=        | Smallest field value is less or equal than the specified value.    | Lists of Integer, Float                                                       |
+| min_>         | Smallest field value is greater than the specified value.          | Lists of Integer, Float                                                       |
+| min_>=        | Smallest field value is greater or equal than the specified value. | Lists of Integer, Float                                                       |
+| max_<         | Largest field value is less than the specified value.              | Lists of Integer, Float                                                       |
+| max_<=        | Largest field value is less or equal than the specified value.     | Lists of Integer, Float                                                       |
+| max_>         | Largest field value is greater than the specified value.           | Lists of Integer, Float                                                       |
+| max_>=        | Largest field value is greater or equal than the specified value.  | Lists of Integer, Float                                                       |
+1In cases where the query value contains 'child' lists as part of the value in the specified list.
 
 ##### Multi bool operators
 The following operators are available for groups of queries in `MULTIBOOL` nodes:

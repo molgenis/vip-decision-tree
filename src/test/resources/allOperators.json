@@ -1,0 +1,218 @@
+{
+  "rootNode": "op_eq",
+  "nodes": {
+    "op_eq": {
+      "label": "==",
+      "type": "BOOL",
+      "description": "INT == 5",
+      "query": { "field": "INFO/INT", "operator": "==", "value": 5 },
+      "outcomeTrue": { "nextNode": "op_neq" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_neq": {
+      "label": "!=",
+      "type": "BOOL",
+      "description": "INT != 6",
+      "query": { "field": "INFO/INT", "operator": "!=", "value": 6 },
+      "outcomeTrue": { "nextNode": "op_lt" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_lt": {
+      "label": "<",
+      "type": "BOOL",
+      "description": "INT < 6",
+      "query": { "field": "INFO/INT", "operator": "<", "value": 6 },
+      "outcomeTrue": { "nextNode": "op_lte" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_lte": {
+      "label": "<=",
+      "type": "BOOL",
+      "description": "INT <= 5",
+      "query": { "field": "INFO/INT", "operator": "<=", "value": 5 },
+      "outcomeTrue": { "nextNode": "op_gt" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_gt": {
+      "label": ">",
+      "type": "BOOL",
+      "description": "FLOAT > 0.4",
+      "query": { "field": "INFO/FLOAT", "operator": ">", "value": 0.4 },
+      "outcomeTrue": { "nextNode": "op_gte" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_gte": {
+      "label": ">=",
+      "type": "BOOL",
+      "description": "FLOAT >= 0.5",
+      "query": { "field": "INFO/FLOAT", "operator": ">=", "value": 0.5 },
+      "outcomeTrue": { "nextNode": "op_flag" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_flag": {
+      "label": "== (flag)",
+      "type": "BOOL",
+      "description": "FLAG1 == true",
+      "query": { "field": "INFO/FLAG1", "operator": "==", "value": true },
+      "outcomeTrue": { "nextNode": "op_in" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_in": {
+      "label": "in",
+      "type": "BOOL",
+      "description": "STR in [abc, def]",
+      "query": { "field": "INFO/STR", "operator": "in", "value": ["abc", "def"] },
+      "outcomeTrue": { "nextNode": "op_not_in" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_not_in": {
+      "label": "!in",
+      "type": "BOOL",
+      "description": "STR !in [x, y]",
+      "query": { "field": "INFO/STR", "operator": "!in", "value": ["x", "y"] },
+      "outcomeTrue": { "nextNode": "op_contains" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_contains": {
+      "label": "contains",
+      "type": "BOOL",
+      "description": "STRS contains a",
+      "query": { "field": "INFO/STRS", "operator": "contains", "value": "a" },
+      "outcomeTrue": { "nextNode": "op_not_contains" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_not_contains": {
+      "label": "!contains",
+      "type": "BOOL",
+      "description": "STRS !contains z",
+      "query": { "field": "INFO/STRS", "operator": "!contains", "value": "z" },
+      "outcomeTrue": { "nextNode": "op_contains_any" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_contains_any": {
+      "label": "contains_any",
+      "type": "BOOL",
+      "description": "STRS contains_any [a, z]",
+      "query": { "field": "INFO/STRS", "operator": "contains_any", "value": ["a", "z"] },
+      "outcomeTrue": { "nextNode": "op_contains_all" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_contains_all": {
+      "label": "contains_all",
+      "type": "BOOL",
+      "description": "STRS contains_all [a, b]",
+      "query": { "field": "INFO/STRS", "operator": "contains_all", "value": ["a", "b"] },
+      "outcomeTrue": { "nextNode": "op_contains_none" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_contains_none": {
+      "label": "contains_none",
+      "type": "BOOL",
+      "description": "STRS contains_none [x, y]",
+      "query": { "field": "INFO/STRS", "operator": "contains_none", "value": ["x", "y"] },
+      "outcomeTrue": { "nextNode": "op_min_lt" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_min_lt": {
+      "label": "min_<",
+      "type": "BOOL",
+      "description": "min(INTS) < 2",
+      "query": { "field": "INFO/INTS", "operator": "min_<", "value": 2 },
+      "outcomeTrue": { "nextNode": "op_min_lte" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_min_lte": {
+      "label": "min_<=",
+      "type": "BOOL",
+      "description": "min(INTS) <= 1",
+      "query": { "field": "INFO/INTS", "operator": "min_<=", "value": 1 },
+      "outcomeTrue": { "nextNode": "op_min_gt" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_min_gt": {
+      "label": "min_>",
+      "type": "BOOL",
+      "description": "min(INTS) > 0",
+      "query": { "field": "INFO/INTS", "operator": "min_>", "value": 0 },
+      "outcomeTrue": { "nextNode": "op_min_gte" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_min_gte": {
+      "label": "min_>=",
+      "type": "BOOL",
+      "description": "min(INTS) >= 1",
+      "query": { "field": "INFO/INTS", "operator": "min_>=", "value": 1 },
+      "outcomeTrue": { "nextNode": "op_max_lt" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_max_lt": {
+      "label": "max_<",
+      "type": "BOOL",
+      "description": "max(FLOATS) < 3.0",
+      "query": { "field": "INFO/FLOATS", "operator": "max_<", "value": 3.0 },
+      "outcomeTrue": { "nextNode": "op_max_lte" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_max_lte": {
+      "label": "max_<=",
+      "type": "BOOL",
+      "description": "max(FLOATS) <= 2.5",
+      "query": { "field": "INFO/FLOATS", "operator": "max_<=", "value": 2.5 },
+      "outcomeTrue": { "nextNode": "op_max_gt" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_max_gt": {
+      "label": "max_>",
+      "type": "BOOL",
+      "description": "max(FLOATS) > 2.0",
+      "query": { "field": "INFO/FLOATS", "operator": "max_>", "value": 2.0 },
+      "outcomeTrue": { "nextNode": "op_max_gte" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "op_max_gte": {
+      "label": "max_>=",
+      "type": "BOOL",
+      "description": "max(FLOATS) >= 2.5",
+      "query": { "field": "INFO/FLOATS", "operator": "max_>=", "value": 2.5 },
+      "outcomeTrue": { "nextNode": "exit_p" },
+      "outcomeFalse": { "nextNode": "exit_lb" },
+      "outcomeMissing": { "nextNode": "exit_vus" }
+    },
+    "exit_lb": {
+      "label": "Likely Benign",
+      "type": "LEAF",
+      "class": "LB"
+    },
+    "exit_vus": {
+      "label": "Variant of Unknown Significance",
+      "type": "LEAF",
+      "class": "VUS"
+    },
+    "exit_p": {
+      "label": "Pathogenic",
+      "type": "LEAF",
+      "class": "P"
+    }
+  }
+}

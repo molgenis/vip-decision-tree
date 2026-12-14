@@ -198,4 +198,31 @@ class AppIT {
 
     assertEquals(expectedOutput, actualOutput);
   }
+
+  // Test with no assert, just checking the tree validates
+  @Test
+  void testAllOperators() throws IOException {
+    String inputFile = ResourceUtils.getFile("classpath:empty.vcf").toString();
+    String metadataFile = ResourceUtils.getFile("classpath:field_metadata.json").toString();
+    String treeConfigFile = ResourceUtils.getFile("classpath:allOperators.json").toString();
+    String outputFile = sharedTempDir.resolve("none.vcf").toString();
+
+    String[] args = {
+      "-i",
+      inputFile,
+      "-m",
+      metadataFile,
+      "-c",
+      treeConfigFile,
+      "-o",
+      outputFile,
+      "-pb",
+      "Patient",
+      "-t",
+      "samPlE",
+      "-ph",
+      "HP:0000951;HP:0003124"
+    };
+    SpringApplication.run(App.class, args);
+  }
 }
