@@ -245,7 +245,7 @@ The following operators are available for boolean queries:
 | max_<=        | Largest field value is less or equal than the specified value.     | Lists of Integer, Float                                                       |
 | max_>         | Largest field value is greater than the specified value.           | Lists of Integer, Float                                                       |
 | max_>=        | Largest field value is greater or equal than the specified value.  | Lists of Integer, Float                                                       |
-1In cases where the query value contains 'child' lists as part of the value in the specified list.
+1) In cases where the query value contains 'child' lists as part of the value in the specified list.
 
 ##### Multi bool operators
 The following operators are available for groups of queries in `MULTIBOOL` nodes:
