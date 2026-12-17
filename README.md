@@ -28,7 +28,7 @@ decision tree. The tool can be used stand alone but is build for use in the [VIP
 ### Decision tree
 ```
 usage: java -jar vcf-decision-tree.jar -i <arg> -c <arg> [-m <arg>] [-o <arg>] [-f]
-       [-s] [-l] [-p] [-d] [-pb <arg>] [-pd <arg>] [-ph <arg>] [-m <arg>]
+       [-s] [-l] [-p] [-d] [-pb <arg>] [-pd <arg>] [-ph <arg>] [-t <arg>]
  -i,--input <arg>         VEP* annotated input VCF file.
  -m,--metadata <arg>      VCF metadata file (.json).
  -c,--config <arg>        Input decision tree file (.json).
@@ -48,7 +48,7 @@ usage: java -jar vcf-decision-tree.jar -i <arg> -c <arg> [-m <arg>] [-o <arg>] [
                           sample0/HP:123,sample1/HP:234). Phenotypes are
                           CURIE formatted (prefix:reference) and separated
                           by a semicolon.
- -m,--mode <arg>          Run mode: 'variant' (default) or 'sample',
+ -t,--type <arg>          Run mode: 'variant' (default) or 'sample',
                           'sample' mode classifies provided probands, or
                           all samples if no probands given.
 
