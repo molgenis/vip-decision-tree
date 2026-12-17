@@ -27,6 +27,15 @@ public class QueryValidatorImpl implements QueryValidator {
       switch (configBoolQuery.getOperator()) {
         case GREATER, LESS, LESS_OR_EQUAL, GREATER_OR_EQUAL ->
             validateLesserGreater(field, configBoolQuery);
+        case MIN_GREATER,
+            MIN_LESS,
+            MIN_LESS_OR_EQUAL,
+            MIN_GREATER_OR_EQUAL,
+            MAX_GREATER,
+            MAX_LESS,
+            MAX_LESS_OR_EQUAL,
+            MAX_GREATER_OR_EQUAL ->
+            validateMinMaxLesserGreater(field, configBoolQuery);
         case IN, NOT_IN -> validateIn(field);
         case CONTAINS, NOT_CONTAINS, CONTAINS_ALL, CONTAINS_ANY, CONTAINS_NONE ->
             validateContains(field, configBoolQuery);
@@ -45,12 +54,22 @@ public class QueryValidatorImpl implements QueryValidator {
     }
   }
 
+  private void validateMinMaxLesserGreater(Field field, ConfigBoolQuery query) {
+    validateFileValueAllowed(query, field);
+    if (field.getValueType() != ValueType.FLOAT && field.getValueType() != ValueType.INTEGER) {
+      throw new UnsupportedValueTypeException(field, DecisionType.BOOL);
+    } else if (field.getValueCount().getType() == ValueCount.Type.FIXED
+        && field.getValueCount().getCount() == 1) {
+      throw new UnsupportedValueCountException(field, DecisionType.BOOL, query.getOperator());
+    }
+  }
+
   private void validateLesserGreater(Field field, ConfigBoolQuery query) {
     validateFileValueAllowed(query, field);
     if (field.getValueType() != ValueType.FLOAT && field.getValueType() != ValueType.INTEGER) {
       throw new UnsupportedValueTypeException(field, DecisionType.BOOL);
     }
-    validateSingleOrPerAlleleCount(field, DecisionType.BOOL, IN);
+    validateSingleOrPerAlleleCount(field, DecisionType.BOOL, query.getOperator());
   }
 
   private void validateEquals(Field field, ConfigBoolQuery configBoolQuery) {

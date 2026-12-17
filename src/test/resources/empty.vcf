@@ -1,0 +1,12 @@
+##fileformat=VCFv4.2
+##contig=<ID=1,length=249250621>
+##INFO=<ID=INT,Number=1,Type=Integer,Description="Single integer">
+##INFO=<ID=FLOAT,Number=1,Type=Float,Description="Single float">
+##INFO=<ID=STR,Number=1,Type=String,Description="Single string">
+##INFO=<ID=FLAG1,Number=0,Type=Flag,Description="Flag">
+##INFO=<ID=STRS,Number=.,Type=String,Description="List of strings">
+##INFO=<ID=INTS,Number=.,Type=Integer,Description="List of integers">
+##INFO=<ID=FLOATS,Number=.,Type=Float,Description="List of floats">
+##VEP="v100" time="2020-09-29 12:32:32" cache="/apps/data/Ensembl/VEP/100/homo_sapiens/100_GRCh37" ensembl=100.171092c ensembl-variation=100.b220ff4 ensembl-funcgen=100.f0c3948 ensembl-io=100.f87ae4f 1000genomes="phase3" COSMIC="90" ClinVar="201912" ESP="20141103" HGMD-PUBLIC="20194" assembly="GRCh37.p13" dbSNP="153" gencode="GENCODE 19" genebuild="2011-04" gnomAD="r2.1" polyphen="2.2.2" regbuild="1.0" sift="sift5.2.2"
+##INFO=<ID=CSQ,Number=.,Type=String,Description="Consequence annotations from Ensembl VEP. Format: VKGL_CL|Allele|Consequence|IMPACT|SYMBOL|Gene|Feature_type|Feature|BIOTYPE|EXON|INTRON|HGVSc|HGVSp|cDNA_position|CDS_position|Protein_position|Amino_acids|Codons|Existing_variation|ALLELE_NUM|DISTANCE|STRAND|FLAGS|PICK|SYMBOL_SOURCE|HGNC_ID|GENE_PHENO|gnomAD_AF|gnomAD_AFR_AF|gnomAD_AMR_AF|gnomAD_ASJ_AF|gnomAD_EAS_AF|gnomAD_FIN_AF|gnomAD_NFE_AF|gnomAD_OTH_AF|gnomAD_SAS_AF|CLIN_SIG|SOMATIC|PHENO|PUBMED|CHECK_REF|SpliceAI_pred_DS_AG|SpliceAI_pred_DS_AL|SpliceAI_pred_DS_DG|SpliceAI_pred_DS_DL">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	Patient

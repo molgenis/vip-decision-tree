@@ -19,7 +19,15 @@ public class BoolQuery {
     NOT_CONTAINS,
     CONTAINS_ALL,
     CONTAINS_ANY,
-    CONTAINS_NONE
+    CONTAINS_NONE,
+    MAX_LESS,
+    MAX_LESS_OR_EQUAL,
+    MAX_GREATER,
+    MAX_GREATER_OR_EQUAL,
+    MIN_LESS,
+    MIN_LESS_OR_EQUAL,
+    MIN_GREATER,
+    MIN_GREATER_OR_EQUAL,
   }
 
   Field field;

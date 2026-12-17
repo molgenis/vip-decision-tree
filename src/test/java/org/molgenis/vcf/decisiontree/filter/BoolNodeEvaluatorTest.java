@@ -713,4 +713,490 @@ class BoolNodeEvaluatorTest {
     when(variant.getValue(valueField, null)).thenReturn("str0");
     assertEquals(outcomeMissing, boolNodeEvaluator.evaluate(node, variant, null));
   }
+
+  @Test
+  void evaluateMinLessTrue() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MIN_LESS;
+    Integer queryValue = 2;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMinLessFalse() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MIN_LESS;
+    Integer queryValue = 1;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMinLessOrEqualTrue() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MIN_LESS_OR_EQUAL;
+    Integer queryValue = 1;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMinLessOrEqualFalse() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MIN_LESS_OR_EQUAL;
+    Integer queryValue = 0;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMinGreaterTrue() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MIN_GREATER;
+    Integer queryValue = 0;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMinGreaterFalse() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MIN_GREATER;
+    Integer queryValue = 1;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMinGreaterOrEqualTrue() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MIN_GREATER_OR_EQUAL;
+    Integer queryValue = 1;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMinGreaterOrEqualFalse() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MIN_GREATER_OR_EQUAL;
+    Integer queryValue = 2;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxLessTrue() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MAX_LESS;
+    Integer queryValue = 4;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxLessFalse() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MAX_LESS;
+    Integer queryValue = 3;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxLessOrEqualTrue() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MAX_LESS_OR_EQUAL;
+    Integer queryValue = 3;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxLessOrEqualFalse() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MAX_LESS_OR_EQUAL;
+    Integer queryValue = 2;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxGreaterTrue() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MAX_GREATER;
+    Integer queryValue = 2;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxGreaterFalse() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MAX_GREATER;
+    Integer queryValue = 3;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxGreaterOrEqualTrue() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MAX_GREATER_OR_EQUAL;
+    Integer queryValue = 3;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxGreaterOrEqualFalse() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.INTEGER);
+
+    Operator operator = Operator.MAX_GREATER_OR_EQUAL;
+    Integer queryValue = 4;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(3, 1, 2));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMinLessTrueFloat() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.FLOAT);
+
+    Operator operator = Operator.MIN_LESS;
+    Double queryValue = 1.;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(2.5, 0.5, 1.5));
+    assertEquals(outcomeTrue, boolNodeEvaluator.evaluate(node, variant, null));
+  }
+
+  @Test
+  void evaluateMaxGreaterFalseFloat() {
+    FieldImpl field = mock(FieldImpl.class);
+    when(field.getValueType()).thenReturn(ValueType.FLOAT);
+
+    Operator operator = Operator.MAX_GREATER;
+    Double queryValue = 2.5;
+    BoolQuery boolQuery =
+        BoolQuery.builder().field(field).operator(operator).value(queryValue).build();
+    NodeOutcome outcomeTrue = mock(NodeOutcome.class);
+    NodeOutcome outcomeFalse = mock(NodeOutcome.class);
+    NodeOutcome outcomeMissing = mock(NodeOutcome.class);
+    BoolNode node =
+        BoolNode.builder()
+            .id("bool_node")
+            .label("bool_node")
+            .query(boolQuery)
+            .outcomeTrue(outcomeTrue)
+            .outcomeFalse(outcomeFalse)
+            .outcomeMissing(outcomeMissing)
+            .build();
+
+    Variant variant = mock(Variant.class);
+    when(variant.getValue(field, null)).thenReturn(List.of(2.5, 0.5, 1.5));
+    assertEquals(outcomeFalse, boolNodeEvaluator.evaluate(node, variant, null));
+  }
 }

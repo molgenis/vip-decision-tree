@@ -1,5 +1,6 @@
 package org.molgenis.vcf.decisiontree.filter;
 
+import static java.util.Objects.requireNonNull;
 import static org.molgenis.vcf.decisiontree.filter.model.BoolNode.FIELD_PREFIX;
 
 import java.util.Collection;
@@ -19,6 +20,19 @@ interface BaseBoolNodeEvaluator<T extends DecisionNode> extends NodeEvaluator<T>
     Field field = boolQuery.getField();
     Operator operator = boolQuery.getOperator();
     Object queryValue = boolQuery.getValue();
+    Object minValue = null;
+    Object maxValue = null;
+
+    if (operator.name().startsWith("MIN_")) {
+      minValue = getMinValue((Collection<?>) value);
+    }
+    if (operator.name().startsWith("MAX_")) {
+      maxValue = getMaxValue((Collection<?>) value);
+    }
+    if ((operator.name().startsWith("MIN_") && minValue == null)
+        || (operator.name().startsWith("MAX_") && maxValue == null)) {
+      return false;
+    }
 
     matches =
         switch (operator) {
@@ -38,9 +52,57 @@ interface BaseBoolNodeEvaluator<T extends DecisionNode> extends NodeEvaluator<T>
               executeContainsAnyQuery((Collection<?>) value, (Collection<?>) queryValue);
           case CONTAINS_NONE ->
               executeContainsNoneQuery((Collection<?>) value, (Collection<?>) queryValue);
+          case MIN_LESS -> executeLessQuery(field, requireNonNull(minValue), queryValue);
+          case MIN_LESS_OR_EQUAL ->
+              !executeGreaterQuery(field, requireNonNull(minValue), queryValue);
+          case MIN_GREATER -> executeGreaterQuery(field, requireNonNull(minValue), queryValue);
+          case MIN_GREATER_OR_EQUAL ->
+              !executeLessQuery(field, requireNonNull(minValue), queryValue);
+          case MAX_LESS -> executeLessQuery(field, requireNonNull(maxValue), queryValue);
+          case MAX_LESS_OR_EQUAL ->
+              !executeGreaterQuery(field, requireNonNull(maxValue), queryValue);
+          case MAX_GREATER -> executeGreaterQuery(field, requireNonNull(maxValue), queryValue);
+          case MAX_GREATER_OR_EQUAL ->
+              !executeLessQuery(field, requireNonNull(maxValue), queryValue);
         };
 
     return matches;
+  }
+
+  @SuppressWarnings("unchecked")
+  @Nullable
+  private static Object getExtremeValue(Collection<?> values, boolean min) {
+    Object result = null;
+
+    for (Object candidate : values) {
+      if (candidate == null) {
+        continue;
+      }
+      if (!(candidate instanceof Comparable)) {
+        throw new IllegalArgumentException(
+            "Value is not Comparable: " + candidate.getClass().getName());
+      }
+      if (result == null) {
+        result = candidate;
+        continue;
+      }
+      int cmp = ((Comparable<Object>) candidate).compareTo(result);
+      if (min ? cmp < 0 : cmp > 0) {
+        result = candidate;
+      }
+    }
+
+    return result;
+  }
+
+  @Nullable
+  default Object getMinValue(Collection<?> values) {
+    return getExtremeValue(values, true);
+  }
+
+  @Nullable
+  default Object getMaxValue(Collection<?> values) {
+    return getExtremeValue(values, false);
   }
 
   @SuppressWarnings("DuplicatedCode")

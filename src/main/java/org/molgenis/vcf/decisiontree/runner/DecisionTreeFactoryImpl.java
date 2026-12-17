@@ -244,6 +244,14 @@ class DecisionTreeFactoryImpl implements DecisionTreeFactory {
       case LESS_OR_EQUAL -> Operator.LESS_OR_EQUAL;
       case GREATER -> Operator.GREATER;
       case GREATER_OR_EQUAL -> Operator.GREATER_OR_EQUAL;
+      case MAX_LESS -> Operator.MAX_LESS;
+      case MAX_LESS_OR_EQUAL -> Operator.MAX_LESS_OR_EQUAL;
+      case MAX_GREATER -> Operator.MAX_GREATER;
+      case MAX_GREATER_OR_EQUAL -> Operator.MAX_GREATER_OR_EQUAL;
+      case MIN_LESS -> Operator.MIN_LESS;
+      case MIN_LESS_OR_EQUAL -> Operator.MIN_LESS_OR_EQUAL;
+      case MIN_GREATER -> Operator.MIN_GREATER;
+      case MIN_GREATER_OR_EQUAL -> Operator.MIN_GREATER_OR_EQUAL;
       case IN -> Operator.IN;
       case NOT_IN -> Operator.NOT_IN;
       case CONTAINS -> Operator.CONTAINS;
@@ -337,7 +345,7 @@ class DecisionTreeFactoryImpl implements DecisionTreeFactory {
       Map<String, Label> labelMap) {
     Map<String, ConfigBoolMultiQuery> clauses =
         configNode.getOutcomes().stream()
-            .collect(Collectors.toMap(ConfigBoolMultiQuery::getId, clause -> clause));
+            .collect(toMap(ConfigBoolMultiQuery::getId, clause -> clause));
     node.setClauses(
         node.getClauses().stream()
             .map(
